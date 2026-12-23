@@ -1,1 +1,28 @@
-<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow,noarchive"><meta name="build" content="d9a44fa70ee5f17a"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One Per Color · WeFunly</title><link rel="stylesheet" href="./assets/b67c83749da0755c.css"></head><body><main id="app"></main><script src="./assets/a487836a0a95cb9e.js"></script></body></html>
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow,noarchive"><meta name="build" content="d9a44fa70ee5f17a"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" as="image" fetchpriority="high" href="./assets/6b468a1d7b620b4f.webp"><title>One Per Color · WeFunly</title><meta name="release" content="0a1ac2c9957fd79f"><link rel="stylesheet" href="./assets/252f2c085e0d9c34.css"></head><body><main id="app"></main><script src="./assets/a487836a0a95cb9e.js"></script><script>
+(() => {
+  if (location.protocol !== 'https:') return;
+  const url = new URL(location.href);
+  const release = document.querySelector('meta[name="release"]').content;
+  const hinted = url.searchParams.has('v');
+  if (hinted) {
+    url.searchParams.delete('v');
+    history.replaceState(null, '', url);
+  }
+  let checking = false;
+  async function check() {
+    if (checking || document.hidden || !document.querySelector('#app .home')) return;
+    checking = true;
+    try {
+      const r = await fetch('./index.html?check=' + Date.now(), {cache:'no-store'});
+      if (!r.ok) return;
+      const match = (await r.text()).match(/<meta name="release" content="([a-f0-9]{16})">/);
+      if (match && match[1] !== release && document.querySelector('#app .home')) {
+        url.searchParams.set('v', match[1]);
+        location.replace(url);
+      }
+    } catch {} finally { checking = false; }
+  }
+  if (!hinted) check();
+  document.addEventListener('visibilitychange',check);
+})();
+</script></body></html>
