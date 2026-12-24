@@ -1,0 +1,50 @@
+/* Styles are scoped to the browser landing screen and the opt-in dialog. */
+#app .home .hometail .action.opc-join{
+  gap:12px;width:284px;height:70px;font-size:21px;line-height:1.12;letter-spacing:0;
+  color:#fffdf1;text-align:left
+}
+#app .home .opc-join small{display:block;font:700 13px/1.25 "Segoe UI",sans-serif;letter-spacing:.35px;color:#d7fff7;margin-top:3px}
+#app .home .hometail .opc-browser{
+  display:flex;align-items:center;justify-content:center;gap:2px;margin:6px auto 0;
+  height:38px;font-size:15px;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px
+}
+#app .home.first-home .footlinks{margin-top:15px;gap:16px}
+#app .home.first-home .footlinks .opc-browser{margin:0}
+#app .home:not(.first-home) .hometail{bottom:19px}
+#app .home:not(.first-home) .hometail .opc-browser{color:#4f3e29}
+#app .home.night-home:not(.first-home) .hometail .opc-browser{color:#fff5d7;text-shadow:0 1px 2px #061e40}
+#app .home:not(.first-home) .second-line{margin-top:2px}
+#app .home:not(.first-home) .footlinks{margin-top:10px}
+#app .home:not(.first-home) .islandtab{margin-bottom:9px}
+#opc-test{
+  padding:0;border:0;border-radius:22px;background:#fff8e7;color:#193f52;width:min(418px,94vw);
+  max-width:94vw;max-height:93vh;max-height:93dvh;overflow:auto;overscroll-behavior:contain;
+  box-shadow:0 17px 65px #041f496b;font:500 15px/1.45 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  text-align:left;touch-action:pan-y
+}
+#opc-test::backdrop{background:rgba(10,33,54,.65);backdrop-filter:blur(4px)}
+#opc-test .opc-heading{position:relative;padding:20px 48px 18px 21px;background:linear-gradient(120deg,#125880,#11787a);color:white}
+#opc-test .opc-heading:after{content:"";height:5px;position:absolute;bottom:0;left:0;right:0;background:repeating-linear-gradient(120deg,#ffbd87 0 12px,#fff8e7 12px 24px,#82c7df 24px 36px,#fff8e7 36px 48px)}
+#opc-test .opc-heading small{font-size:11px;font-weight:800;letter-spacing:1.8px;color:#d3faf2}
+#opc-test h2{font-size:clamp(19px,6vw,24px);line-height:1.2;margin:4px 0 3px;letter-spacing:-.3px}
+#opc-test .opc-close{position:absolute;right:9px;top:9px;width:40px;height:40px;border-radius:50%;font:26px/1 Arial;background:#ffffff21}
+#opc-test .opc-sheet{padding:16px 18px 7px}
+#opc-test ol{list-style:none;padding:0;margin:14px 0;display:grid;gap:9px}
+#opc-test a{display:flex;align-items:center;gap:11px;background:#fffef9;color:#105665;padding:12px 10px;
+  text-decoration:none;border:1px solid #d9d6c1;box-shadow:0 2px #e9e1cb;border-radius:15px}
+#opc-test strong{display:grid;place-items:center;flex:none;width:30px;height:30px;background:#dcf4ed;color:#12615b;border-radius:50%;font-size:16px}
+#opc-test a b,#opc-test a small{display:block}
+#opc-test a b{font-size:16px;line-height:1.27;font-weight:750}
+#opc-test a small{font-size:13px;line-height:1.35;color:#49616c;margin-top:3px}
+#opc-test a svg{margin-left:auto}
+#opc-test li:last-child a{background:#076f65;color:#fff;border-color:#08665e;box-shadow:0 2px #03554e}
+#opc-test li:last-child small{color:#dcfff5}
+#opc-test .opc-info{font-size:13px;color:#5d574f}
+#opc-test .opc-return{display:block;margin:4px auto 0;min-height:42px;color:#175d73;font-weight:700;font-size:14px}
+#opc-test a:is(:hover,:focus-visible),#opc-test button:focus-visible{outline:3px solid #dd8a32;outline-offset:1px}
+@media(max-height:610px){
+  #opc-test .opc-heading{padding-block:12px}
+  #opc-test .opc-sheet{padding:11px 13px 4px;font-size:14px}
+  #opc-test ol{gap:6px;margin:9px 0}
+  #opc-test a{padding:8px 9px}
+}
